@@ -1,0 +1,403 @@
+{
+  "editors": [
+    {
+      "id": "ed_play_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5",
+          "names": {
+            "0": "Stopped",
+            "1": "Playing",
+            "2": "Starting",
+            "3": "Error",
+            "4": "No Speaker Found",
+            "5": "Paused"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_volume",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_podcast_sel",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_fav_sel",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_episode_sel",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 25,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_output",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "Auto",
+            "1": "Bluetooth",
+            "2": "Back Jack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_search_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5",
+          "names": {
+            "0": "Idle",
+            "1": "Searching",
+            "2": "Done",
+            "3": "No Results",
+            "4": "Failed",
+            "5": "Loading Feed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_seconds",
+      "ranges": [
+        {
+          "uom": "58",
+          "min": 0,
+          "max": 86400,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 250,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Podcast Player",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Search Podcasts",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "podcast_player",
+      "name": "Podcast Player",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Playback",
+          "editor": "ed_play_state"
+        },
+        {
+          "id": "PODCAST_NO",
+          "name": "Podcast",
+          "editor": "ed_podcast_sel"
+        },
+        {
+          "id": "FAV_NO",
+          "name": "Favorite",
+          "editor": "ed_fav_sel"
+        },
+        {
+          "id": "EPISODE_NO",
+          "name": "Episode",
+          "editor": "ed_episode_sel"
+        },
+        {
+          "id": "EP_POS",
+          "name": "Position",
+          "editor": "ed_seconds"
+        },
+        {
+          "id": "DUR",
+          "name": "Length",
+          "editor": "ed_seconds"
+        },
+        {
+          "id": "SVOL",
+          "name": "Volume",
+          "editor": "ed_volume"
+        },
+        {
+          "id": "OUTPUT",
+          "name": "Output",
+          "editor": "ed_output"
+        },
+        {
+          "id": "NEW_EPS",
+          "name": "New Episodes",
+          "editor": "ed_count"
+        },
+        {
+          "id": "SEARCH_ST",
+          "name": "Search",
+          "editor": "ed_search_state"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "PLAYLATEST",
+            "name": "Play Latest Episode",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "PLAYPAUSE",
+            "name": "Play / Pause",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "PAUSEEP",
+            "name": "Pause",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "RESUMEEP",
+            "name": "Play / Resume",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "STOPEP",
+            "name": "Stop",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "NEXTEP",
+            "name": "Next (Newer) Episode",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "PREVEP",
+            "name": "Previous (Older) Episode",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "SKIPFWD",
+            "name": "Skip Forward",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "SKIPBACK",
+            "name": "Skip Back",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "RESTARTEP",
+            "name": "Restart Episode",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "SETPOD",
+            "name": "Pick Podcast",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Podcast",
+                "editor": "ed_podcast_sel",
+                "optional": false,
+                "init": "PODCAST_NO"
+              }
+            ]
+          },
+          {
+            "id": "SETFAV",
+            "name": "Play Favorite",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Favorite",
+                "editor": "ed_fav_sel",
+                "optional": false,
+                "init": "FAV_NO"
+              }
+            ]
+          },
+          {
+            "id": "SETEP",
+            "name": "Pick Episode",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Episode",
+                "editor": "ed_episode_sel",
+                "optional": false,
+                "init": "EPISODE_NO"
+              }
+            ]
+          },
+          {
+            "id": "SETVOL",
+            "name": "Set Volume",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Volume",
+                "editor": "ed_volume",
+                "optional": false,
+                "init": "SVOL"
+              }
+            ]
+          },
+          {
+            "id": "SETOUT",
+            "name": "Set Output",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Output",
+                "editor": "ed_output",
+                "optional": false,
+                "init": "OUTPUT"
+              }
+            ]
+          },
+          {
+            "id": "SAVEFAV",
+            "name": "Save to Favorites",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "DELFAV",
+            "name": "Remove from Favorites",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "FAVUP",
+            "name": "Move Favorite Up",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "FAVDOWN",
+            "name": "Move Favorite Down",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "SEARCH",
+            "name": "Search Podcasts",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "LOADFEED",
+            "name": "Load Pasted Feed Address",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "CLRNEW",
+            "name": "Clear New Episode Alerts",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}

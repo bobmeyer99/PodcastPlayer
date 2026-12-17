@@ -1,0 +1,30 @@
+# secrets / credentials
+.iox_env
+plugin_*.key
+plugin_*.cert
+*.pem
+*.key
+*.crt
+
+# runtime state
+persist/
+files/
+logs/
+svc.pid
+NSplugin_*.lock
+*.pid
+*.lock
+*.log
+
+# local dev
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.vscode/
+
+# generator bookkeeping (not part of the plugin)
+server_entry.json
+generation_inputs.json
+context.md
+sources.md
